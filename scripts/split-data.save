@@ -1,0 +1,18 @@
+
+
+shuf text.tmp > textshuf.tmp
+
+TOTAL=$(wc -l < textshuf.tmp)
+
+PRAC=$((TOTAL * 80 / 100))
+
+head -n"$PRAC" textshuf.tmp > prac.txt
+tail -n +"$((PRAC + 1))" textshuf.tmp > test.txt
+
+echo "Total texts: $TOTAL"
+echo "Practice text: $PRAC"
+echo "Test text: $((TOTAL - PRAC))"
+
+rm text.tmp textshuf.tmp 
+
+ 
